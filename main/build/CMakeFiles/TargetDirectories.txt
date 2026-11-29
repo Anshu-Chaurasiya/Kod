@@ -1,0 +1,3 @@
+/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles/Kod.dir
+/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles/edit_cache.dir
+/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles/rebuild_cache.dir
