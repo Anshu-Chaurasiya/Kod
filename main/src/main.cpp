@@ -187,7 +187,7 @@ void mainGui() {
             std::ifstream file(selected_file);
 
             if (!file.is_open()) {
-                std::cout << "File could not be accesssed!" << std::endl;
+                std::cout << "File could not be accessed!" << std::endl;
             }
 
             std::string line;
@@ -198,8 +198,17 @@ void mainGui() {
         }
     }
 
-    if (file_data != "") {
-        ImGui::InputTextMultiline("##Nothing", &file_data, ImVec2(1535.0f, 925.0f), ImGuiInputTextFlags_AllowTabInput);
+    if (!selected_file.empty()) {
+        std::ofstream file(selected_file);
+
+        if (!file.is_open()) {
+            std::cout << "File Could not be accessed!" << std::endl;
+        }
+        else {
+            ImGui::InputTextMultiline("##Nothing", &file_data, ImVec2(1535.0f, 925.0f), ImGuiInputTextFlags_AllowTabInput);
+            file << file_data;
+            file.close();
+        }
     }
     ImGui::End();
 }
