@@ -7,6 +7,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.o.d"
   "CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.o"
   "CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.o.d"
+  "CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o"
+  "CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o.d"
   "CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.o"
   "CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.o.d"
   "CMakeFiles/Kod.dir/res/ImGui/imgui_widgets.cpp.o"

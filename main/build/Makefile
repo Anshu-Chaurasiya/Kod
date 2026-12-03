@@ -225,6 +225,30 @@ res/ImGui/imgui_impl_opengl3.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.s
 .PHONY : res/ImGui/imgui_impl_opengl3.cpp.s
 
+res/ImGui/imgui_stdlib.o: res/ImGui/imgui_stdlib.cpp.o
+.PHONY : res/ImGui/imgui_stdlib.o
+
+# target to build an object file
+res/ImGui/imgui_stdlib.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o
+.PHONY : res/ImGui/imgui_stdlib.cpp.o
+
+res/ImGui/imgui_stdlib.i: res/ImGui/imgui_stdlib.cpp.i
+.PHONY : res/ImGui/imgui_stdlib.i
+
+# target to preprocess a source file
+res/ImGui/imgui_stdlib.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.i
+.PHONY : res/ImGui/imgui_stdlib.cpp.i
+
+res/ImGui/imgui_stdlib.s: res/ImGui/imgui_stdlib.cpp.s
+.PHONY : res/ImGui/imgui_stdlib.s
+
+# target to generate assembly for a file
+res/ImGui/imgui_stdlib.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.s
+.PHONY : res/ImGui/imgui_stdlib.cpp.s
+
 res/ImGui/imgui_tables.o: res/ImGui/imgui_tables.cpp.o
 .PHONY : res/ImGui/imgui_tables.o
 
@@ -342,6 +366,9 @@ help:
 	@echo "... res/ImGui/imgui_impl_opengl3.o"
 	@echo "... res/ImGui/imgui_impl_opengl3.i"
 	@echo "... res/ImGui/imgui_impl_opengl3.s"
+	@echo "... res/ImGui/imgui_stdlib.o"
+	@echo "... res/ImGui/imgui_stdlib.i"
+	@echo "... res/ImGui/imgui_stdlib.s"
 	@echo "... res/ImGui/imgui_tables.o"
 	@echo "... res/ImGui/imgui_tables.i"
 	@echo "... res/ImGui/imgui_tables.s"

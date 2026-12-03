@@ -11,6 +11,7 @@ add_executable(Kod
     src/main.cpp
     src/gui/gui.cpp
     res/ImGui/imgui.cpp
+    res/ImGui/imgui_stdlib.cpp
     res/ImGui/imgui_draw.cpp
     res/ImGui/imgui_tables.cpp
     res/ImGui/imgui_widgets.cpp

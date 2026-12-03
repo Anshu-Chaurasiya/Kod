@@ -1,4 +1,5 @@
 #include <imgui.h>
+#include <imgui_stdlib.h>
 #include <imconfig.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
@@ -33,6 +34,7 @@ struct Entry {
 std::vector<Entry> cached_entries;
 bool open_folder_pressed = false;
 
+std::string file_data;
 char input_folder_char[512] = "";
 
 void ApplyStyle() {
@@ -158,7 +160,8 @@ void mainGui() {
     ImGui::End();
     
     ImGui::SetNextWindowFlags(ImGuiWindowFlags( ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoResize | 
-                                                ImGuiWindowFlags_NoCollapse       | ImGuiWindowFlags_NoMove    ), true);
+                                                ImGuiWindowFlags_NoCollapse       | ImGuiWindowFlags_NoMove   |
+                                                ImGuiWindowFlags_NoScrollbar ), true);
     ImGui::SetNextWindowPos(ImVec2(362.0f, 32.0f));
     ImGui::SetNextWindowSize(ImVec2(1555.0f, 970.0f));
     ImGui::Begin("Main");
@@ -188,10 +191,15 @@ void mainGui() {
             }
 
             std::string line;
+            file_data = "";
             while (std::getline(file, line)) {
-                ImGui::Text(line.c_str());
+                file_data += line + '\n';
             }
         }
+    }
+
+    if (file_data != "") {
+        ImGui::InputTextMultiline("##Nothing", &file_data, ImVec2(1535.0f, 925.0f), ImGuiInputTextFlags_AllowTabInput);
     }
     ImGui::End();
 }
