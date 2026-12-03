@@ -22,7 +22,6 @@
 std::filesystem::path main_folder_path;
 std::filesystem::path selected_dir;
 std::filesystem::path loaded_dir;
-std::filesystem::path loaded_file;
 std::filesystem::path selected_file;
 
 struct Entry {
@@ -183,30 +182,28 @@ void mainGui() {
     }
 
     if (!selected_file.empty()) {
-        if (selected_file != loaded_file) {
-            std::ifstream file(selected_file);
+        std::ifstream file(selected_file);
+
+        if (!file.is_open()) {
+            std::cout << "File could not be accessed!" << std::endl;
+        }
+
+        std::string line;
+        file_data = "";
+        while (std::getline(file, line)) {
+            file_data += line + '\n';
+        }
+        file.close();
+        ImGui::InputTextMultiline("##Nothing", &file_data, ImVec2(1535.0f, 925.0f), ImGuiInputTextFlags_AllowTabInput);
+        {
+            std::ofstream file(selected_file);
 
             if (!file.is_open()) {
                 std::cout << "File could not be accessed!" << std::endl;
             }
-
-            std::string line;
-            file_data = "";
-            while (std::getline(file, line)) {
-                file_data += line + '\n';
+            else {
+                file << file_data;
             }
-        }
-    }
-
-    if (!selected_file.empty()) {
-        std::ofstream file(selected_file);
-
-        if (!file.is_open()) {
-            std::cout << "File Could not be accessed!" << std::endl;
-        }
-        else {
-            ImGui::InputTextMultiline("##Nothing", &file_data, ImVec2(1535.0f, 925.0f), ImGuiInputTextFlags_AllowTabInput);
-            file << file_data;
             file.close();
         }
     }
