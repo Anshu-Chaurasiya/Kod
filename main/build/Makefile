@@ -345,6 +345,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/saves/saves.o: src/saves/saves.cpp.o
+.PHONY : src/saves/saves.o
+
+# target to build an object file
+src/saves/saves.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/saves/saves.cpp.o
+.PHONY : src/saves/saves.cpp.o
+
+src/saves/saves.i: src/saves/saves.cpp.i
+.PHONY : src/saves/saves.i
+
+# target to preprocess a source file
+src/saves/saves.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/saves/saves.cpp.i
+.PHONY : src/saves/saves.cpp.i
+
+src/saves/saves.s: src/saves/saves.cpp.s
+.PHONY : src/saves/saves.s
+
+# target to generate assembly for a file
+src/saves/saves.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/saves/saves.cpp.s
+.PHONY : src/saves/saves.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -381,6 +405,9 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/saves/saves.o"
+	@echo "... src/saves/saves.i"
+	@echo "... src/saves/saves.s"
 .PHONY : help
 
 

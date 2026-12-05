@@ -9,6 +9,7 @@
 #include <imstb_truetype.h>
 
 #include <gui.h>
+#include <saves.h>
 
 #include <iostream>
 #include <string>
@@ -36,73 +37,32 @@ bool open_folder_pressed = false;
 std::string file_data;
 char input_folder_char[512] = "";
 
-void ApplyStyle() {
-    ImGuiStyle& style = ImGui::GetStyle();
-    style.WindowRounding = 2.0f;
-    style.ChildRounding = 2.0f;
-    style.FrameRounding = 2.0f;
-    style.GrabRounding = 2.0f;
-    style.WindowBorderSize = 1.0f;
-    style.FrameBorderSize = 1.0f;
-    style.WindowPadding = ImVec2(10.0f, 10.0f);
-    style.FramePadding = ImVec2(8.0f, 5.0f);
-    style.ItemSpacing = ImVec2(8.0f, 5.0f);
-
-    ImVec4* colors = style.Colors;
-    colors[ImGuiCol_Text]                 = ImVec4(0.95f, 0.95f, 0.95f, 1.00f);
-    colors[ImGuiCol_TextDisabled]         = ImVec4(0.50f, 0.50f, 0.50f, 1.00f);
-    colors[ImGuiCol_WindowBg]             = ImVec4(0.06f, 0.06f, 0.06f, 1.00f);
-    colors[ImGuiCol_ChildBg]              = ImVec4(0.08f, 0.08f, 0.08f, 1.00f);
-    colors[ImGuiCol_PopupBg]              = ImVec4(0.08f, 0.08f, 0.08f, 1.00f);
-    colors[ImGuiCol_Border]               = ImVec4(0.28f, 0.28f, 0.28f, 1.00f);
-    colors[ImGuiCol_TitleBg]              = ImVec4(0.10f, 0.10f, 0.10f, 1.00f);
-    colors[ImGuiCol_TitleBgActive]        = ImVec4(0.16f, 0.16f, 0.16f, 1.00f);
-    colors[ImGuiCol_FrameBg]              = ImVec4(0.12f, 0.12f, 0.12f, 1.00f);
-    colors[ImGuiCol_FrameBgHovered]       = ImVec4(0.18f, 0.18f, 0.18f, 1.00f);
-    colors[ImGuiCol_FrameBgActive]        = ImVec4(0.24f, 0.24f, 0.24f, 1.00f);
-    colors[ImGuiCol_Button]               = ImVec4(0.14f, 0.14f, 0.14f, 1.00f);
-    colors[ImGuiCol_ButtonHovered]        = ImVec4(0.25f, 0.25f, 0.25f, 1.00f);
-    colors[ImGuiCol_ButtonActive]         = ImVec4(0.85f, 0.85f, 0.85f, 1.00f);
-    colors[ImGuiCol_Header]               = ImVec4(0.20f, 0.20f, 0.20f, 1.00f);
-    colors[ImGuiCol_HeaderHovered]        = ImVec4(0.32f, 0.32f, 0.32f, 1.00f);
-    colors[ImGuiCol_HeaderActive]         = ImVec4(0.85f, 0.85f, 0.85f, 1.00f);
-    colors[ImGuiCol_Separator]            = ImVec4(0.28f, 0.28f, 0.28f, 1.00f);
-    colors[ImGuiCol_TableHeaderBg]        = ImVec4(0.14f, 0.14f, 0.14f, 1.00f);
-    colors[ImGuiCol_TableBorderStrong]    = ImVec4(0.28f, 0.28f, 0.28f, 1.00f);
-    colors[ImGuiCol_TableBorderLight]     = ImVec4(0.18f, 0.18f, 0.18f, 1.00f);
-    colors[ImGuiCol_TableRowBg]           = ImVec4(0.06f, 0.06f, 0.06f, 1.00f);
-    colors[ImGuiCol_TableRowBgAlt]        = ImVec4(0.10f, 0.10f, 0.10f, 1.00f);
-    colors[ImGuiCol_ScrollbarBg]          = ImVec4(0.06f, 0.06f, 0.06f, 1.00f);
-    colors[ImGuiCol_ScrollbarGrab]        = ImVec4(0.25f, 0.25f, 0.25f, 1.00f);
-    colors[ImGuiCol_ScrollbarGrabHovered] = ImVec4(0.40f, 0.40f, 0.40f, 1.00f);
-    colors[ImGuiCol_ScrollbarGrabActive]  = ImVec4(0.75f, 0.75f, 0.75f, 1.00f);
+void saveDataM() {
+    std::vector<std::string> data = {
+        selected_dir.string(),
+        selected_file.string(),
+        main_folder_path.string(),
+    };
+    saveData(data);
 }
 
-void CreateCenterWindow(const char* label, std::function<void()> func) {
-    ImGuiWindowFlags flags = ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse;
-    ImGuiViewport* viewport = ImGui::GetMainViewport();
-    ImVec2 center = ImVec2(
-        viewport->Pos.x + viewport->Size.x * 0.5f,
-        viewport->Pos.y + viewport->Size.y * 0.5f
-    );
-
-    ImGui::SetNextWindowPos(center, ImGuiCond_Always, ImVec2(0.5f, 0.5f));
-    ImGui::SetNextWindowSize(ImVec2(500.0f, 300.0f), ImGuiCond_Appearing);
-
-    ImGui::Begin(label, nullptr, flags);
-    func();
-    ImGui::End();
+void fetchDataM() {
+    std::vector<std::string> data = fetchData();
+    selected_dir = data[0];
+    selected_file = data[1];
+    main_folder_path = data[2];
 }
 
 void mainGui() {
-    bool styled = false;
+    static bool styled = false;
     if (!styled) {
         ApplyStyle();
     }
     ImGui::SetNextWindowFlags(ImGuiWindowFlags( ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoResize | 
-                                                ImGuiWindowFlags_NoCollapse       | ImGuiWindowFlags_NoMove    ), true);
-    ImGui::SetNextWindowPos(ImVec2(3.0f, 32.0f));
-    ImGui::SetNextWindowSize(ImVec2(355.0f, 970.0f));
+                                                ImGuiWindowFlags_NoCollapse       | ImGuiWindowFlags_NoMove   |
+                                                ImGuiWindowFlags_NoScrollbar ), true);
+    ImGui::SetNextWindowPos(ImVec2(3.0f, 70.0f));
+    ImGui::SetNextWindowSize(ImVec2(355.0f, 930.0f));
     ImGui::Begin("Files Viewer");
     if (!selected_dir.empty()) {
         if (selected_dir != loaded_dir) {
@@ -131,10 +91,13 @@ void mainGui() {
                     if (ImGui::Button(entry.name.c_str())) {
                         if (entry.is_dir) {
                             selected_dir = entry.path;
+                            saveDataM();
                         }
                         else {
                             selected_file = entry.path;
+                            saveDataM();
                         }
+                        
                     }
                 }
             }
@@ -147,22 +110,31 @@ void mainGui() {
     
     ImGui::SetNextWindowFlags(ImGuiWindowFlags( ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoResize | 
                                                 ImGuiWindowFlags_NoCollapse       | ImGuiWindowFlags_NoMove   |
-                                                ImGuiWindowFlags_MenuBar          | ImGuiWindowFlags_NoTitleBar ), true);
+                                                ImGuiWindowFlags_MenuBar          | ImGuiWindowFlags_NoTitleBar|
+                                                ImGuiWindowFlags_NoScrollbar      | ImGuiWindowFlags_NoScrollWithMouse), true);
     ImGui::SetNextWindowPos(ImVec2(4.0f, 5.0f));
-    ImGui::SetNextWindowSize(ImVec2(1912.0f, 1.0f));
+    ImGui::SetNextWindowSize(ImVec2(1912.0f, 62.0f));
     ImGui::Begin("Tab");
     ImGui::BeginMenuBar();
     if (ImGui::BeginMenu("File")) {
         ImGui::EndMenu();
     }
     ImGui::EndMenuBar();
+    if (ImGui::Button("Back")) {
+        std::filesystem::path norm_current = selected_dir.lexically_normal();
+        std::filesystem::path norm_root = main_folder_path.lexically_normal();
+        if (!norm_current.empty() && norm_current != norm_root && norm_current.has_parent_path()) {
+            selected_dir = norm_current.parent_path();
+            saveDataM();
+        }
+    }
     ImGui::End();
     
     ImGui::SetNextWindowFlags(ImGuiWindowFlags( ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoResize | 
                                                 ImGuiWindowFlags_NoCollapse       | ImGuiWindowFlags_NoMove   |
-                                                ImGuiWindowFlags_NoScrollbar ), true);
-    ImGui::SetNextWindowPos(ImVec2(362.0f, 32.0f));
-    ImGui::SetNextWindowSize(ImVec2(1555.0f, 970.0f));
+                                                ImGuiWindowFlags_NoScrollbar      | ImGuiWindowFlags_NoScrollWithMouse), true);
+    ImGui::SetNextWindowPos(ImVec2(362.0f, 70.0f));
+    ImGui::SetNextWindowSize(ImVec2(1555.0f, 930.0f));
     ImGui::Begin("Main");
     if (selected_dir.empty()) {
         if (ImGui::Button("Open Folder")) {
@@ -177,6 +149,7 @@ void mainGui() {
                 selected_dir = input_folder_char;
                 main_folder_path = selected_dir;
                 open_folder_pressed = false;
+                saveDataM();
             }
         });
     }
@@ -194,7 +167,8 @@ void mainGui() {
             file_data += line + '\n';
         }
         file.close();
-        ImGui::InputTextMultiline("##Nothing", &file_data, ImVec2(1535.0f, 925.0f), ImGuiInputTextFlags_AllowTabInput);
+        ImGuiInputTextFlags input_flags = ImGuiInputTextFlags_AllowTabInput;
+        ImGui::InputTextMultiline("##Nothing", &file_data, ImVec2(1535.0f, 890.0f), input_flags);
         {
             std::ofstream file(selected_file);
 
@@ -211,6 +185,7 @@ void mainGui() {
 }
 
 int main() {
+    fetchDataM();
     runGui([]() {
         mainGui();
     });

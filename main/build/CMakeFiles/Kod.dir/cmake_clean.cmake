@@ -17,6 +17,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/Kod.dir/src/gui/gui.cpp.o.d"
   "CMakeFiles/Kod.dir/src/main.cpp.o"
   "CMakeFiles/Kod.dir/src/main.cpp.o.d"
+  "CMakeFiles/Kod.dir/src/saves/saves.cpp.o"
+  "CMakeFiles/Kod.dir/src/saves/saves.cpp.o.d"
   "Kod"
   "Kod.pdb"
 )

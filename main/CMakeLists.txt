@@ -10,6 +10,7 @@ find_package(OpenGL REQUIRED)
 add_executable(Kod
     src/main.cpp
     src/gui/gui.cpp
+    src/saves/saves.cpp
     res/ImGui/imgui.cpp
     res/ImGui/imgui_stdlib.cpp
     res/ImGui/imgui_draw.cpp
@@ -22,6 +23,7 @@ add_executable(Kod
 target_include_directories(Kod PRIVATE
     res/ImGui
     src/gui
+    src/saves
 )
 
 target_link_libraries(Kod PRIVATE glfw OpenGL::GL)
