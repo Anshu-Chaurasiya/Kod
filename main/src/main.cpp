@@ -33,6 +33,7 @@ struct Entry {
 
 std::vector<Entry> cached_entries;
 bool open_folder_pressed = false;
+bool open_file_pressed = false;
 
 std::string file_data;
 char input_folder_char[512] = "";
@@ -117,6 +118,19 @@ void mainGui() {
     ImGui::Begin("Tab");
     ImGui::BeginMenuBar();
     if (ImGui::BeginMenu("File")) {
+        if (ImGui::MenuItem("Open Folder")) {
+            open_folder_pressed = true;
+        }
+        if (ImGui::MenuItem("Open File")) {
+            open_file_pressed = true;
+        }
+        if (ImGui::MenuItem("Close Folder")) {
+            selected_dir = "";
+            main_folder_path = "";
+        }
+        if (ImGui::MenuItem("Close File")) {
+            selected_file = "";
+        }
         ImGui::EndMenu();
     }
     ImGui::EndMenuBar();
@@ -136,9 +150,12 @@ void mainGui() {
     ImGui::SetNextWindowPos(ImVec2(362.0f, 70.0f));
     ImGui::SetNextWindowSize(ImVec2(1555.0f, 930.0f));
     ImGui::Begin("Main");
-    if (selected_dir.empty()) {
+    if (selected_dir.empty() && selected_file.empty()) {
         if (ImGui::Button("Open Folder")) {
             open_folder_pressed = true;
+        }
+        if (ImGui::Button("Open File")) {
+            open_file_pressed = true;
         }
     }
 
@@ -149,6 +166,17 @@ void mainGui() {
                 selected_dir = input_folder_char;
                 main_folder_path = selected_dir;
                 open_folder_pressed = false;
+                saveDataM();
+            }
+        });
+    }
+    
+    if (open_file_pressed) {
+        CreateCenterWindow("Select File", []() {
+            ImGui::InputText("##Input", input_folder_char, IM_COUNTOF(input_folder_char));
+            if (ImGui::Button("Done")) {
+                selected_file = input_folder_char;
+                open_file_pressed = false;
                 saveDataM();
             }
         });
