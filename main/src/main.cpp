@@ -54,11 +54,7 @@ void fetchDataM() {
     main_folder_path = data[2];
 }
 
-void mainGui() {
-    static bool styled = false;
-    if (!styled) {
-        ApplyStyle();
-    }
+void fileViewer() {
     ImGui::SetNextWindowFlags(ImGuiWindowFlags( ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoResize | 
                                                 ImGuiWindowFlags_NoCollapse       | ImGuiWindowFlags_NoMove   |
                                                 ImGuiWindowFlags_NoScrollbar ), true);
@@ -105,10 +101,10 @@ void mainGui() {
             clipper.End();
         }
     }
-    else {  
-    }
     ImGui::End();
-    
+}
+
+void tab() {
     ImGui::SetNextWindowFlags(ImGuiWindowFlags( ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoResize | 
                                                 ImGuiWindowFlags_NoCollapse       | ImGuiWindowFlags_NoMove   |
                                                 ImGuiWindowFlags_MenuBar          | ImGuiWindowFlags_NoTitleBar|
@@ -143,7 +139,9 @@ void mainGui() {
         }
     }
     ImGui::End();
-    
+}
+
+void mainWindow() {
     ImGui::SetNextWindowFlags(ImGuiWindowFlags( ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoResize | 
                                                 ImGuiWindowFlags_NoCollapse       | ImGuiWindowFlags_NoMove   |
                                                 ImGuiWindowFlags_NoScrollbar      | ImGuiWindowFlags_NoScrollWithMouse), true);
@@ -159,29 +157,32 @@ void mainGui() {
         }
     }
 
-    if (open_folder_pressed) {
-        CreateCenterWindow("Select Folder", []() {
+    if (open_folder_pressed || open_file_pressed) {
+        std::string title;
+        if (open_folder_pressed) {
+            title = "Open Folder";
+        }
+        if (open_file_pressed) {
+            title = "Open File";
+        }
+        CreateCenterWindow(title.c_str(), []() {
             ImGui::InputText("##Input", input_folder_char, IM_COUNTOF(input_folder_char));
             if (ImGui::Button("Done")) {
-                selected_dir = input_folder_char;
-                main_folder_path = selected_dir;
-                open_folder_pressed = false;
+                if (open_folder_pressed) {
+                    selected_dir = input_folder_char;
+                    main_folder_path = selected_dir;
+                    open_folder_pressed = false;
+                }
+                if (open_file_pressed) {
+                    selected_file = input_folder_char;
+                    open_file_pressed = false;
+                }
                 saveDataM();
+                input_folder_char[0] = '\0';
             }
         });
     }
     
-    if (open_file_pressed) {
-        CreateCenterWindow("Select File", []() {
-            ImGui::InputText("##Input", input_folder_char, IM_COUNTOF(input_folder_char));
-            if (ImGui::Button("Done")) {
-                selected_file = input_folder_char;
-                open_file_pressed = false;
-                saveDataM();
-            }
-        });
-    }
-
     if (!selected_file.empty()) {
         std::ifstream file(selected_file);
 
@@ -194,7 +195,6 @@ void mainGui() {
         while (std::getline(file, line)) {
             file_data += line + '\n';
         }
-        file.close();
         ImGuiInputTextFlags input_flags = ImGuiInputTextFlags_AllowTabInput;
         ImGui::InputTextMultiline("##Nothing", &file_data, ImVec2(1535.0f, 890.0f), input_flags);
         {
@@ -206,15 +206,20 @@ void mainGui() {
             else {
                 file << file_data;
             }
-            file.close();
         }
     }
     ImGui::End();
 }
 
+void mainGui() {
+    static bool styled = false;
+    if (!styled) { ApplyStyle(); }
+    fileViewer();
+    tab();
+    mainWindow();
+}
+
 int main() {
     fetchDataM();
-    runGui([]() {
-        mainGui();
-    });
+    runGui(mainGui);
 }   
