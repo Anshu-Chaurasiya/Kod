@@ -6,6 +6,11 @@
 #include <iostream>
 #include <functional>
 
+ImFont* droid_sans_mono = nullptr;
+ImFont* jetbrains_mono  = nullptr;
+bool load_jetbrains     = false;
+bool load_droid_sans    = false;
+
 void runGui(std::function<void()> func) {
     if (!glfwInit()) {
         std::cerr << "Failed to initialize GLFW\n";
@@ -30,16 +35,38 @@ void runGui(std::function<void()> func) {
     ImGui::CreateContext();
     ImGui::StyleColorsDark();
 
-    ImGui_ImplGlfw_InitForOpenGL(window, true);
-    ImGui_ImplOpenGL3_Init("#version 330");
-
     ImGuiIO &io = ImGui::GetIO();
 
     float font_size = 20.0f;
-    ImFont* droid_sans_mono = io.Fonts -> AddFontFromFileTTF("/home/anshu/Documents/CPP Projects/Kod/main/res/Fonts/DroidSansMono.ttf", font_size);
+
+    ImGui_ImplGlfw_InitForOpenGL(window, true);
+    ImGui_ImplOpenGL3_Init("#version 330");
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
+
+        ImGuiIO& io = ImGui::GetIO();
+        bool atlas_rebuilt = false;
+
+        if (load_droid_sans) {
+            droid_sans_mono = io.Fonts->AddFontFromFileTTF(
+                "/home/anshu/Documents/CPP Projects/Kod/main/res/Fonts/DroidSansMono.ttf",
+                font_size);
+            load_droid_sans = false;
+            atlas_rebuilt = true;
+        }
+
+        if (load_jetbrains) {
+            jetbrains_mono = io.Fonts->AddFontFromFileTTF(
+                "/home/anshu/Documents/CPP Projects/Kod/main/res/Fonts/JetBrainsMono-VariableFont_wght.ttf",
+                font_size);
+            load_jetbrains = false;
+            atlas_rebuilt = true;
+        }
+
+        if (atlas_rebuilt) {
+            io.Fonts->Build();
+        }
 
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();

@@ -28,6 +28,7 @@ std::filesystem::path selected_file;
 std::filesystem::path loaded_file;
 
 std::string current_palette = "dark";
+std::string current_font = "default";
 
 struct Entry {
     std::string name;
@@ -48,16 +49,34 @@ void saveDataM() {
         selected_file.string(),
         main_folder_path.string(),
         current_palette,
+        current_font,
     };
     saveData(data);
 }
 
 void fetchDataM() {
     std::vector<std::string> data = fetchData();
-    if (data.size() >= 1) selected_dir = data[0];
-    if (data.size() >= 2) selected_file = data[1];
-    if (data.size() >= 3) main_folder_path = data[2];
-    if (data.size() >= 4) current_palette = data[3];
+    if (data.size() >= 1) { selected_dir = data[0]; }
+    if (data.size() >= 2) { selected_file = data[1]; }
+    if (data.size() >= 3) { main_folder_path = data[2]; }
+    if (data.size() >= 4) { current_palette = data[3]; }
+    if (data.size() >= 5) { 
+        current_font = data[4]; 
+        if (current_font == "droid_sans_mono") { load_droid_sans = true; }
+        if (current_font == "jetbrains_mono")  { load_jetbrains = true; }
+    }
+}
+
+bool pushFont(const std::string& font) {
+    if (font == "droid_sans_mono" && droid_sans_mono != nullptr) {
+        ImGui::PushFont(droid_sans_mono);
+        return true;
+    }
+    if (font == "jetbrains_mono" && jetbrains_mono != nullptr) {
+        ImGui::PushFont(jetbrains_mono);
+        return true;
+    }
+    return false;
 }
 
 void fileViewer() {
@@ -149,6 +168,23 @@ void tab() {
             }
             ImGui::EndMenu();
         }
+        if (ImGui::BeginMenu("Change Font")) {
+            if (ImGui::MenuItem("Droid Sans Mono")) {
+                current_font = "droid_sans_mono";
+                if (droid_sans_mono == nullptr) load_droid_sans = true;
+                saveDataM();
+            }
+            if (ImGui::MenuItem("JetBrains Mono")) {
+                current_font = "jetbrains_mono";
+                if (jetbrains_mono == nullptr) load_jetbrains = true;
+                saveDataM();
+            }
+            if (ImGui::MenuItem("Default")) {
+                current_font = "default";
+                saveDataM();
+            }
+            ImGui::EndMenu();
+        }
         ImGui::EndMenu();
     }
     ImGui::EndMenuBar();
@@ -205,7 +241,6 @@ void mainWindow() {
         });
     }
     
-    ImGui::PushFont(droid_sans_mono);
     if (!selected_file.empty()) {
         if (selected_file != loaded_file) {
             loaded_file = selected_file;
@@ -235,16 +270,17 @@ void mainWindow() {
             }
         }
     }
-    ImGui::PopFont();
     ImGui::End();
 }
 
 void mainGui() {
     static bool styled = false;
-    if (!styled) { ApplyStyle(); }
+    if (!styled) { ApplyStyle(); styled = true; }
+    bool font_pushed = pushFont(current_font);
     fileViewer();
     tab();
     mainWindow();
+    if (font_pushed) { ImGui::PopFont(); }
 }
 
 int main() {
