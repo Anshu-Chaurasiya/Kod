@@ -9,9 +9,11 @@ find_package(OpenGL REQUIRED)
 
 add_executable(Kod
     src/main.cpp
+    src/syntaxhighlighting/sh.cpp
     src/gui/gui.cpp
     src/saves/saves.cpp
     res/ImGui/imgui.cpp
+    res/ImGui/TextEditor.cpp
     res/ImGui/imgui_stdlib.cpp
     res/ImGui/imgui_draw.cpp
     res/ImGui/imgui_tables.cpp
@@ -24,6 +26,7 @@ target_include_directories(Kod PRIVATE
     res/ImGui
     src/gui
     src/saves
+    src/syntaxhighlighting
 )
 
 target_link_libraries(Kod PRIVATE glfw OpenGL::GL)

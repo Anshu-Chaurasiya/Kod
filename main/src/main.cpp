@@ -10,6 +10,7 @@
 
 #include <gui.h>
 #include <saves.h>
+#include <sh.h>
 
 #include <iostream>
 #include <string>
@@ -24,6 +25,9 @@ std::filesystem::path main_folder_path;
 std::filesystem::path selected_dir;
 std::filesystem::path loaded_dir;
 std::filesystem::path selected_file;
+std::filesystem::path loaded_file;
+
+std::string current_palette = "dark";
 
 struct Entry {
     std::string name;
@@ -43,15 +47,17 @@ void saveDataM() {
         selected_dir.string(),
         selected_file.string(),
         main_folder_path.string(),
+        current_palette,
     };
     saveData(data);
 }
 
 void fetchDataM() {
     std::vector<std::string> data = fetchData();
-    selected_dir = data[0];
-    selected_file = data[1];
-    main_folder_path = data[2];
+    if (data.size() >= 1) selected_dir = data[0];
+    if (data.size() >= 2) selected_file = data[1];
+    if (data.size() >= 3) main_folder_path = data[2];
+    if (data.size() >= 4) current_palette = data[3];
 }
 
 void fileViewer() {
@@ -121,11 +127,27 @@ void tab() {
             open_file_pressed = true;
         }
         if (ImGui::MenuItem("Close Folder")) {
-            selected_dir = "";
-            main_folder_path = "";
+            selected_dir.clear();
+            main_folder_path.clear();
         }
         if (ImGui::MenuItem("Close File")) {
-            selected_file = "";
+            selected_file.clear();
+            loaded_file.clear();
+        }
+        if (ImGui::BeginMenu("Change Palette")) {
+            if (ImGui::MenuItem("Dark Palette")) {
+                current_palette = "dark";
+                changePalette(current_palette);
+            }
+            if (ImGui::MenuItem("Light Palette")) {
+                current_palette = "light";
+                changePalette(current_palette);
+            }
+            if (ImGui::MenuItem("Retro Blue Palette")) {
+                current_palette = "retroblue";
+                changePalette(current_palette);
+            }
+            ImGui::EndMenu();
         }
         ImGui::EndMenu();
     }
@@ -184,27 +206,31 @@ void mainWindow() {
     }
     
     if (!selected_file.empty()) {
-        std::ifstream file(selected_file);
-
-        if (!file.is_open()) {
-            std::cout << "File could not be accessed!" << std::endl;
-        }
-
-        std::string line;
-        file_data = "";
-        while (std::getline(file, line)) {
-            file_data += line + '\n';
-        }
-        ImGuiInputTextFlags input_flags = ImGuiInputTextFlags_AllowTabInput;
-        ImGui::InputTextMultiline("##Nothing", &file_data, ImVec2(1535.0f, 890.0f), input_flags);
-        {
-            std::ofstream file(selected_file);
-
-            if (!file.is_open()) {
+        if (selected_file != loaded_file) {
+            loaded_file = selected_file;
+            std::ifstream in(selected_file);
+            if (!in.is_open()) {
                 std::cout << "File could not be accessed!" << std::endl;
             }
             else {
-                file << file_data;
+                std::ostringstream ss;
+                ss << in.rdbuf();
+                file_data = ss.str();
+
+                initSyntaxHighlight(selected_file.extension().string(), current_palette);
+                editor.SetText(file_data);
+                loaded_file = selected_file;
+            }
+        }
+        editor.Render("##Nothing", ImVec2(1535.0f, 890.0f), true);
+        if (editor.IsTextChanged()) {
+            file_data = editor.GetText();
+            std::ofstream out(selected_file);
+            if (!out.is_open()) {
+                std::cout << "File could not be accessed!" << std::endl;
+            }
+            else {
+                out << file_data;
             }
         }
     }

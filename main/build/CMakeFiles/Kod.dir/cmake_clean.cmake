@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o"
+  "CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o.d"
   "CMakeFiles/Kod.dir/res/ImGui/imgui.cpp.o"
   "CMakeFiles/Kod.dir/res/ImGui/imgui.cpp.o.d"
   "CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o"
@@ -19,6 +21,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/Kod.dir/src/main.cpp.o.d"
   "CMakeFiles/Kod.dir/src/saves/saves.cpp.o"
   "CMakeFiles/Kod.dir/src/saves/saves.cpp.o.d"
+  "CMakeFiles/Kod.dir/src/syntaxhighlighting/sh.cpp.o"
+  "CMakeFiles/Kod.dir/src/syntaxhighlighting/sh.cpp.o.d"
   "Kod"
   "Kod.pdb"
 )

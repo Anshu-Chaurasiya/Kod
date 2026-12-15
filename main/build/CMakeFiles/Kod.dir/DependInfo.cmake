@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/TextEditor.cpp" "CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o" "gcc" "CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o.d"
   "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/imgui.cpp" "CMakeFiles/Kod.dir/res/ImGui/imgui.cpp.o" "gcc" "CMakeFiles/Kod.dir/res/ImGui/imgui.cpp.o.d"
   "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/imgui_draw.cpp" "CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o" "gcc" "CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o.d"
   "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/imgui_impl_glfw.cpp" "CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.o" "gcc" "CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.o.d"
@@ -18,6 +19,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/anshu/Documents/CPP Projects/Kod/main/src/gui/gui.cpp" "CMakeFiles/Kod.dir/src/gui/gui.cpp.o" "gcc" "CMakeFiles/Kod.dir/src/gui/gui.cpp.o.d"
   "/home/anshu/Documents/CPP Projects/Kod/main/src/main.cpp" "CMakeFiles/Kod.dir/src/main.cpp.o" "gcc" "CMakeFiles/Kod.dir/src/main.cpp.o.d"
   "/home/anshu/Documents/CPP Projects/Kod/main/src/saves/saves.cpp" "CMakeFiles/Kod.dir/src/saves/saves.cpp.o" "gcc" "CMakeFiles/Kod.dir/src/saves/saves.cpp.o.d"
+  "/home/anshu/Documents/CPP Projects/Kod/main/src/syntaxhighlighting/sh.cpp" "CMakeFiles/Kod.dir/src/syntaxhighlighting/sh.cpp.o" "gcc" "CMakeFiles/Kod.dir/src/syntaxhighlighting/sh.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

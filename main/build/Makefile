@@ -129,6 +129,30 @@ Kod/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/build
 .PHONY : Kod/fast
 
+res/ImGui/TextEditor.o: res/ImGui/TextEditor.cpp.o
+.PHONY : res/ImGui/TextEditor.o
+
+# target to build an object file
+res/ImGui/TextEditor.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o
+.PHONY : res/ImGui/TextEditor.cpp.o
+
+res/ImGui/TextEditor.i: res/ImGui/TextEditor.cpp.i
+.PHONY : res/ImGui/TextEditor.i
+
+# target to preprocess a source file
+res/ImGui/TextEditor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.i
+.PHONY : res/ImGui/TextEditor.cpp.i
+
+res/ImGui/TextEditor.s: res/ImGui/TextEditor.cpp.s
+.PHONY : res/ImGui/TextEditor.s
+
+# target to generate assembly for a file
+res/ImGui/TextEditor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.s
+.PHONY : res/ImGui/TextEditor.cpp.s
+
 res/ImGui/imgui.o: res/ImGui/imgui.cpp.o
 .PHONY : res/ImGui/imgui.o
 
@@ -369,6 +393,30 @@ src/saves/saves.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/saves/saves.cpp.s
 .PHONY : src/saves/saves.cpp.s
 
+src/syntaxhighlighting/sh.o: src/syntaxhighlighting/sh.cpp.o
+.PHONY : src/syntaxhighlighting/sh.o
+
+# target to build an object file
+src/syntaxhighlighting/sh.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/syntaxhighlighting/sh.cpp.o
+.PHONY : src/syntaxhighlighting/sh.cpp.o
+
+src/syntaxhighlighting/sh.i: src/syntaxhighlighting/sh.cpp.i
+.PHONY : src/syntaxhighlighting/sh.i
+
+# target to preprocess a source file
+src/syntaxhighlighting/sh.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/syntaxhighlighting/sh.cpp.i
+.PHONY : src/syntaxhighlighting/sh.cpp.i
+
+src/syntaxhighlighting/sh.s: src/syntaxhighlighting/sh.cpp.s
+.PHONY : src/syntaxhighlighting/sh.s
+
+# target to generate assembly for a file
+src/syntaxhighlighting/sh.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/syntaxhighlighting/sh.cpp.s
+.PHONY : src/syntaxhighlighting/sh.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -378,6 +426,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... Kod"
+	@echo "... res/ImGui/TextEditor.o"
+	@echo "... res/ImGui/TextEditor.i"
+	@echo "... res/ImGui/TextEditor.s"
 	@echo "... res/ImGui/imgui.o"
 	@echo "... res/ImGui/imgui.i"
 	@echo "... res/ImGui/imgui.s"
@@ -408,6 +459,9 @@ help:
 	@echo "... src/saves/saves.o"
 	@echo "... src/saves/saves.i"
 	@echo "... src/saves/saves.s"
+	@echo "... src/syntaxhighlighting/sh.o"
+	@echo "... src/syntaxhighlighting/sh.i"
+	@echo "... src/syntaxhighlighting/sh.s"
 .PHONY : help
 
 
