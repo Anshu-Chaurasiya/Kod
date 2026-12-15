@@ -33,6 +33,11 @@ void runGui(std::function<void()> func) {
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 330");
 
+    ImGuiIO &io = ImGui::GetIO();
+
+    float font_size = 20.0f;
+    ImFont* droid_sans_mono = io.Fonts -> AddFontFromFileTTF("/home/anshu/Documents/CPP Projects/Kod/main/res/Fonts/DroidSansMono.ttf", font_size);
+
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
 

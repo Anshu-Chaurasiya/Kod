@@ -64,8 +64,8 @@ void fileViewer() {
     ImGui::SetNextWindowFlags(ImGuiWindowFlags( ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoResize | 
                                                 ImGuiWindowFlags_NoCollapse       | ImGuiWindowFlags_NoMove   |
                                                 ImGuiWindowFlags_NoScrollbar ), true);
-    ImGui::SetNextWindowPos(ImVec2(3.0f, 70.0f));
-    ImGui::SetNextWindowSize(ImVec2(355.0f, 930.0f));
+    ImGui::SetNextWindowPos(ImVec2(3.0f, 90.0f));
+    ImGui::SetNextWindowSize(ImVec2(355.0f, 912.0f));
     ImGui::Begin("Files Viewer");
     if (!selected_dir.empty()) {
         if (selected_dir != loaded_dir) {
@@ -116,7 +116,7 @@ void tab() {
                                                 ImGuiWindowFlags_MenuBar          | ImGuiWindowFlags_NoTitleBar|
                                                 ImGuiWindowFlags_NoScrollbar      | ImGuiWindowFlags_NoScrollWithMouse), true);
     ImGui::SetNextWindowPos(ImVec2(4.0f, 5.0f));
-    ImGui::SetNextWindowSize(ImVec2(1912.0f, 62.0f));
+    ImGui::SetNextWindowSize(ImVec2(1912.0f, 80.0f));
     ImGui::Begin("Tab");
     ImGui::BeginMenuBar();
     if (ImGui::BeginMenu("File")) {
@@ -167,8 +167,8 @@ void mainWindow() {
     ImGui::SetNextWindowFlags(ImGuiWindowFlags( ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoResize | 
                                                 ImGuiWindowFlags_NoCollapse       | ImGuiWindowFlags_NoMove   |
                                                 ImGuiWindowFlags_NoScrollbar      | ImGuiWindowFlags_NoScrollWithMouse), true);
-    ImGui::SetNextWindowPos(ImVec2(362.0f, 70.0f));
-    ImGui::SetNextWindowSize(ImVec2(1555.0f, 930.0f));
+    ImGui::SetNextWindowPos(ImVec2(362.0f, 90.0f));
+    ImGui::SetNextWindowSize(ImVec2(1555.0f, 912.0f));
     ImGui::Begin("Main");
     if (selected_dir.empty() && selected_file.empty()) {
         if (ImGui::Button("Open Folder")) {
@@ -205,6 +205,7 @@ void mainWindow() {
         });
     }
     
+    ImGui::PushFont(droid_sans_mono);
     if (!selected_file.empty()) {
         if (selected_file != loaded_file) {
             loaded_file = selected_file;
@@ -222,7 +223,7 @@ void mainWindow() {
                 loaded_file = selected_file;
             }
         }
-        editor.Render("##Nothing", ImVec2(1535.0f, 890.0f), true);
+        editor.Render("##Nothing", ImVec2(1535.0f, 865.0f), true);
         if (editor.IsTextChanged()) {
             file_data = editor.GetText();
             std::ofstream out(selected_file);
@@ -234,6 +235,7 @@ void mainWindow() {
             }
         }
     }
+    ImGui::PopFont();
     ImGui::End();
 }
 
@@ -249,3 +251,4 @@ int main() {
     fetchDataM();
     runGui(mainGui);
 }   
+
