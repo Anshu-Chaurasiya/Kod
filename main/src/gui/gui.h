@@ -4,6 +4,10 @@
 
 extern ImFont* droid_sans_mono;
 extern ImFont* jetbrains_mono;
+extern ImFont* cascadia_code;
+extern ImFont* victor_mono;
+extern bool load_victor_mono;
+extern bool load_cascadia;
 extern bool load_jetbrains;
 extern bool load_droid_sans;
 

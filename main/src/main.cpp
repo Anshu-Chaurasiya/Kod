@@ -76,6 +76,14 @@ bool pushFont(const std::string& font) {
         ImGui::PushFont(jetbrains_mono);
         return true;
     }
+    if (font == "cascadia_code" && cascadia_code != nullptr) {
+        ImGui::PushFont(cascadia_code);
+        return true;
+    }
+    if (font == "victor_mono" && victor_mono != nullptr) {
+    	ImGui::PushFont(victor_mono);
+    	return true;
+    }
     return false;
 }
 
@@ -171,13 +179,23 @@ void tab() {
         if (ImGui::BeginMenu("Change Font")) {
             if (ImGui::MenuItem("Droid Sans Mono")) {
                 current_font = "droid_sans_mono";
-                if (droid_sans_mono == nullptr) load_droid_sans = true;
+                if (droid_sans_mono == nullptr) { load_droid_sans = true; }
                 saveDataM();
             }
             if (ImGui::MenuItem("JetBrains Mono")) {
                 current_font = "jetbrains_mono";
-                if (jetbrains_mono == nullptr) load_jetbrains = true;
+                if (jetbrains_mono == nullptr) { load_jetbrains = true; }
                 saveDataM();
+            }
+            if (ImGui::MenuItem("Cascadia Code")) {
+                current_font = "cascadia_code";
+                if (cascadia_code == nullptr) { load_cascadia = true; }
+                saveDataM();
+            }
+            if (ImGui::MenuItem("Victor Mono")) {
+            	current_font = "victor_mono";
+            	if (victor_mono == nullptr) { load_victor_mono = true; }
+            	saveDataM();
             }
             if (ImGui::MenuItem("Default")) {
                 current_font = "default";
@@ -287,4 +305,5 @@ int main() {
     fetchDataM();
     runGui(mainGui);
 }   
+
 

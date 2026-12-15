@@ -7,9 +7,13 @@
 #include <functional>
 
 ImFont* droid_sans_mono = nullptr;
-ImFont* jetbrains_mono  = nullptr;
-bool load_jetbrains     = false;
-bool load_droid_sans    = false;
+ImFont* jetbrains_mono = nullptr;
+ImFont* cascadia_code = nullptr;
+ImFont* victor_mono = nullptr;
+bool load_victor_mono = false;
+bool load_cascadia = false;
+bool load_jetbrains = false;
+bool load_droid_sans = false;
 
 void runGui(std::function<void()> func) {
     if (!glfwInit()) {
@@ -63,7 +67,22 @@ void runGui(std::function<void()> func) {
             load_jetbrains = false;
             atlas_rebuilt = true;
         }
-
+        if (load_cascadia) {
+            cascadia_code = io.Fonts->AddFontFromFileTTF(
+                "/home/anshu/Documents/CPP Projects/Kod/main/res/Fonts/CascadiaCode-VariableFont_wght.ttf",
+                font_size
+            );
+            load_cascadia = false;
+            atlas_rebuilt = true;
+        }
+		if (load_victor_mono) {
+			victor_mono = io.Fonts->AddFontFromFileTTF(
+				"/home/anshu/Documents/CPP Projects/Kod/main/res/Fonts/VictorMono-VariableFont_wght.ttf",
+				font_size
+			);
+			load_victor_mono = true;
+			atlas_rebuilt = true;
+		}
         if (atlas_rebuilt) {
             io.Fonts->Build();
         }
@@ -151,3 +170,4 @@ void CreateCenterWindow(const char* label, std::function<void()> func) {
     func();
     ImGui::End();
 }
+
