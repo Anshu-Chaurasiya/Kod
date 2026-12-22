@@ -11,6 +11,7 @@
 #include <gui.h>
 #include <saves.h> 
 #include <sh.h>
+#include <lsp.h>
 
 #include <iostream>
 #include <string>
@@ -291,7 +292,6 @@ void mainWindow() {
             }
         }
         editor.Render("##Nothing", ImVec2(1535.0f, 865.0f), true);
-        UpdateAutoComplete(editor, selected_file);
         if (editor.IsTextChanged()) {
             static int last_len = 0;
             std::string text = editor.GetText();
@@ -333,11 +333,3 @@ int main() {
     fetchDataM();
     runGui(mainGui); 
 }   
-
-
-
-
-
-
-
-

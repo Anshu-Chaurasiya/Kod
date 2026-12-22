@@ -11,6 +11,7 @@ add_executable(Kod
     src/main.cpp
     src/syntaxhighlighting/sh.cpp
     src/gui/gui.cpp
+    src/lsp/lsp.cpp
     src/saves/saves.cpp
     res/ImGui/imgui.cpp
     res/ImGui/TextEditor.cpp
@@ -26,6 +27,7 @@ target_include_directories(Kod PRIVATE
     res/ImGui
     src/gui
     src/saves
+    src/lsp
     src/syntaxhighlighting
 )
 

@@ -345,6 +345,30 @@ src/gui/gui.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/gui/gui.cpp.s
 .PHONY : src/gui/gui.cpp.s
 
+src/lsp/lsp.o: src/lsp/lsp.cpp.o
+.PHONY : src/lsp/lsp.o
+
+# target to build an object file
+src/lsp/lsp.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/lsp/lsp.cpp.o
+.PHONY : src/lsp/lsp.cpp.o
+
+src/lsp/lsp.i: src/lsp/lsp.cpp.i
+.PHONY : src/lsp/lsp.i
+
+# target to preprocess a source file
+src/lsp/lsp.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/lsp/lsp.cpp.i
+.PHONY : src/lsp/lsp.cpp.i
+
+src/lsp/lsp.s: src/lsp/lsp.cpp.s
+.PHONY : src/lsp/lsp.s
+
+# target to generate assembly for a file
+src/lsp/lsp.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/lsp/lsp.cpp.s
+.PHONY : src/lsp/lsp.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -392,30 +416,6 @@ src/saves/saves.s: src/saves/saves.cpp.s
 src/saves/saves.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/saves/saves.cpp.s
 .PHONY : src/saves/saves.cpp.s
-
-src/suggestions/suggestions.o: src/suggestions/suggestions.cpp.o
-.PHONY : src/suggestions/suggestions.o
-
-# target to build an object file
-src/suggestions/suggestions.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o
-.PHONY : src/suggestions/suggestions.cpp.o
-
-src/suggestions/suggestions.i: src/suggestions/suggestions.cpp.i
-.PHONY : src/suggestions/suggestions.i
-
-# target to preprocess a source file
-src/suggestions/suggestions.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.i
-.PHONY : src/suggestions/suggestions.cpp.i
-
-src/suggestions/suggestions.s: src/suggestions/suggestions.cpp.s
-.PHONY : src/suggestions/suggestions.s
-
-# target to generate assembly for a file
-src/suggestions/suggestions.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.s
-.PHONY : src/suggestions/suggestions.cpp.s
 
 src/syntaxhighlighting/sh.o: src/syntaxhighlighting/sh.cpp.o
 .PHONY : src/syntaxhighlighting/sh.o
@@ -477,15 +477,15 @@ help:
 	@echo "... src/gui/gui.o"
 	@echo "... src/gui/gui.i"
 	@echo "... src/gui/gui.s"
+	@echo "... src/lsp/lsp.o"
+	@echo "... src/lsp/lsp.i"
+	@echo "... src/lsp/lsp.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
 	@echo "... src/saves/saves.o"
 	@echo "... src/saves/saves.i"
 	@echo "... src/saves/saves.s"
-	@echo "... src/suggestions/suggestions.o"
-	@echo "... src/suggestions/suggestions.i"
-	@echo "... src/suggestions/suggestions.s"
 	@echo "... src/syntaxhighlighting/sh.o"
 	@echo "... src/syntaxhighlighting/sh.i"
 	@echo "... src/syntaxhighlighting/sh.s"
