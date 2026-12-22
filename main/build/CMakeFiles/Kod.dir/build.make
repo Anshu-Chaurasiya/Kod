@@ -139,10 +139,24 @@ CMakeFiles/Kod.dir/res/ImGui/imgui.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Kod.dir/res/ImGui/imgui.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/imgui.cpp" -o CMakeFiles/Kod.dir/res/ImGui/imgui.cpp.s
 
+CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o: CMakeFiles/Kod.dir/flags.make
+CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o: /home/anshu/Documents/CPP\ Projects/Kod/main/src/suggestions/suggestions.cpp
+CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o: CMakeFiles/Kod.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o -MF CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o.d -o CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o -c "/home/anshu/Documents/CPP Projects/Kod/main/src/suggestions/suggestions.cpp"
+
+CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/anshu/Documents/CPP Projects/Kod/main/src/suggestions/suggestions.cpp" > CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.i
+
+CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/anshu/Documents/CPP Projects/Kod/main/src/suggestions/suggestions.cpp" -o CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.s
+
 CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o: CMakeFiles/Kod.dir/flags.make
 CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o: /home/anshu/Documents/CPP\ Projects/Kod/main/res/ImGui/TextEditor.cpp
 CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o: CMakeFiles/Kod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o -MF CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o.d -o CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o -c "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/TextEditor.cpp"
 
 CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.i: cmake_force
@@ -156,7 +170,7 @@ CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.s: cmake_force
 CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o: CMakeFiles/Kod.dir/flags.make
 CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o: /home/anshu/Documents/CPP\ Projects/Kod/main/res/ImGui/imgui_stdlib.cpp
 CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o: CMakeFiles/Kod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o -MF CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o.d -o CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o -c "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/imgui_stdlib.cpp"
 
 CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.i: cmake_force
@@ -170,7 +184,7 @@ CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.s: cmake_force
 CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o: CMakeFiles/Kod.dir/flags.make
 CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o: /home/anshu/Documents/CPP\ Projects/Kod/main/res/ImGui/imgui_draw.cpp
 CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o: CMakeFiles/Kod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o -MF CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o.d -o CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o -c "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/imgui_draw.cpp"
 
 CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.i: cmake_force
@@ -184,7 +198,7 @@ CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.s: cmake_force
 CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.o: CMakeFiles/Kod.dir/flags.make
 CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.o: /home/anshu/Documents/CPP\ Projects/Kod/main/res/ImGui/imgui_tables.cpp
 CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.o: CMakeFiles/Kod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.o -MF CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.o.d -o CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.o -c "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/imgui_tables.cpp"
 
 CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.i: cmake_force
@@ -198,7 +212,7 @@ CMakeFiles/Kod.dir/res/ImGui/imgui_tables.cpp.s: cmake_force
 CMakeFiles/Kod.dir/res/ImGui/imgui_widgets.cpp.o: CMakeFiles/Kod.dir/flags.make
 CMakeFiles/Kod.dir/res/ImGui/imgui_widgets.cpp.o: /home/anshu/Documents/CPP\ Projects/Kod/main/res/ImGui/imgui_widgets.cpp
 CMakeFiles/Kod.dir/res/ImGui/imgui_widgets.cpp.o: CMakeFiles/Kod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_widgets.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_widgets.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Kod.dir/res/ImGui/imgui_widgets.cpp.o -MF CMakeFiles/Kod.dir/res/ImGui/imgui_widgets.cpp.o.d -o CMakeFiles/Kod.dir/res/ImGui/imgui_widgets.cpp.o -c "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/imgui_widgets.cpp"
 
 CMakeFiles/Kod.dir/res/ImGui/imgui_widgets.cpp.i: cmake_force
@@ -212,7 +226,7 @@ CMakeFiles/Kod.dir/res/ImGui/imgui_widgets.cpp.s: cmake_force
 CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.o: CMakeFiles/Kod.dir/flags.make
 CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.o: /home/anshu/Documents/CPP\ Projects/Kod/main/res/ImGui/imgui_impl_glfw.cpp
 CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.o: CMakeFiles/Kod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.o -MF CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.o.d -o CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.o -c "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/imgui_impl_glfw.cpp"
 
 CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.i: cmake_force
@@ -226,7 +240,7 @@ CMakeFiles/Kod.dir/res/ImGui/imgui_impl_glfw.cpp.s: cmake_force
 CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.o: CMakeFiles/Kod.dir/flags.make
 CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.o: /home/anshu/Documents/CPP\ Projects/Kod/main/res/ImGui/imgui_impl_opengl3.cpp
 CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.o: CMakeFiles/Kod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.o -MF CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.o.d -o CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.o -c "/home/anshu/Documents/CPP Projects/Kod/main/res/ImGui/imgui_impl_opengl3.cpp"
 
 CMakeFiles/Kod.dir/res/ImGui/imgui_impl_opengl3.cpp.i: cmake_force
@@ -244,6 +258,7 @@ Kod_OBJECTS = \
 "CMakeFiles/Kod.dir/src/gui/gui.cpp.o" \
 "CMakeFiles/Kod.dir/src/saves/saves.cpp.o" \
 "CMakeFiles/Kod.dir/res/ImGui/imgui.cpp.o" \
+"CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o" \
 "CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o" \
 "CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o" \
 "CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o" \
@@ -260,6 +275,7 @@ Kod: CMakeFiles/Kod.dir/src/syntaxhighlighting/sh.cpp.o
 Kod: CMakeFiles/Kod.dir/src/gui/gui.cpp.o
 Kod: CMakeFiles/Kod.dir/src/saves/saves.cpp.o
 Kod: CMakeFiles/Kod.dir/res/ImGui/imgui.cpp.o
+Kod: CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o
 Kod: CMakeFiles/Kod.dir/res/ImGui/TextEditor.cpp.o
 Kod: CMakeFiles/Kod.dir/res/ImGui/imgui_stdlib.cpp.o
 Kod: CMakeFiles/Kod.dir/res/ImGui/imgui_draw.cpp.o
@@ -272,7 +288,7 @@ Kod: /usr/lib/x86_64-linux-gnu/libglfw.so.3.3
 Kod: /usr/lib/x86_64-linux-gnu/libGLX.so
 Kod: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 Kod: CMakeFiles/Kod.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable Kod"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/anshu/Documents/CPP Projects/Kod/main/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Linking CXX executable Kod"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/Kod.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

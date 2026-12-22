@@ -393,6 +393,30 @@ src/saves/saves.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/saves/saves.cpp.s
 .PHONY : src/saves/saves.cpp.s
 
+src/suggestions/suggestions.o: src/suggestions/suggestions.cpp.o
+.PHONY : src/suggestions/suggestions.o
+
+# target to build an object file
+src/suggestions/suggestions.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o
+.PHONY : src/suggestions/suggestions.cpp.o
+
+src/suggestions/suggestions.i: src/suggestions/suggestions.cpp.i
+.PHONY : src/suggestions/suggestions.i
+
+# target to preprocess a source file
+src/suggestions/suggestions.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.i
+.PHONY : src/suggestions/suggestions.cpp.i
+
+src/suggestions/suggestions.s: src/suggestions/suggestions.cpp.s
+.PHONY : src/suggestions/suggestions.s
+
+# target to generate assembly for a file
+src/suggestions/suggestions.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Kod.dir/build.make CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.s
+.PHONY : src/suggestions/suggestions.cpp.s
+
 src/syntaxhighlighting/sh.o: src/syntaxhighlighting/sh.cpp.o
 .PHONY : src/syntaxhighlighting/sh.o
 
@@ -459,6 +483,9 @@ help:
 	@echo "... src/saves/saves.o"
 	@echo "... src/saves/saves.i"
 	@echo "... src/saves/saves.s"
+	@echo "... src/suggestions/suggestions.o"
+	@echo "... src/suggestions/suggestions.i"
+	@echo "... src/suggestions/suggestions.s"
 	@echo "... src/syntaxhighlighting/sh.o"
 	@echo "... src/syntaxhighlighting/sh.i"
 	@echo "... src/syntaxhighlighting/sh.s"

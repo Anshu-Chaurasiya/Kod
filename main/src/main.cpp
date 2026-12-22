@@ -1,6 +1,6 @@
 #include <imgui.h>
 #include <imgui_stdlib.h>
-#include <imconfig.h>
+#include <imconfig.h> 
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
 #include <imgui_internal.h>
@@ -9,7 +9,7 @@
 #include <imstb_truetype.h>
 
 #include <gui.h>
-#include <saves.h>
+#include <saves.h> 
 #include <sh.h>
 
 #include <iostream>
@@ -108,7 +108,7 @@ void fileViewer() {
             loaded_dir = selected_dir;
         }
 
-        if (cached_entries.empty()) {
+        if (cached_entries.empty()) { 
         ImGui::Text("No files or directories found.");
         } 
         else {
@@ -233,7 +233,7 @@ void mainWindow() {
         }
     }
 
-    if (open_folder_pressed || open_file_pressed) {
+    if (open_folder_pressed || open_file_pressed ) {
         std::string title;
         if (open_folder_pressed) {
             title = "Open Folder";
@@ -260,8 +260,22 @@ void mainWindow() {
     }
     
     if (!selected_file.empty()) {
+        if (ImGui::IsKeyDown(ImGuiKey_LeftCtrl) || ImGui::IsKeyDown(ImGuiKey_RightCtrl)) {
+            if (ImGui::IsKeyPressed(ImGuiKey_Z)) {
+                editor.Undo();
+            }
+            if (ImGui::IsKeyPressed(ImGuiKey_Y)) {
+                editor.Redo();
+            } 
+            if (ImGui::IsKeyPressed(ImGuiKey_X)) {
+                editor.Cut();
+            }
+            if (ImGui::IsKeyPressed(ImGuiKey_A)) {
+                editor.SelectAll();
+            }
+        }
         if (selected_file != loaded_file) {
-            loaded_file = selected_file;
+            loaded_file = selected_file; 
             std::ifstream in(selected_file);
             if (!in.is_open()) {
                 std::cout << "File could not be accessed!" << std::endl;
@@ -277,7 +291,21 @@ void mainWindow() {
             }
         }
         editor.Render("##Nothing", ImVec2(1535.0f, 865.0f), true);
+        UpdateAutoComplete(editor, selected_file);
         if (editor.IsTextChanged()) {
+            static int last_len = 0;
+            std::string text = editor.GetText();
+            auto pos = editor.GetCursorPosition();
+
+            if ((int)text.size() > last_len && pos.mColumn > 0) {
+                auto lines = editor.GetTextLines();
+                if (lines[pos.mLine][pos.mColumn - 1] == '{') {
+                    editor.InsertText("}");
+                    editor.SetCursorPosition(pos);
+                    text = editor.GetText();
+                }
+            }
+            last_len = (int)text.size();
             file_data = editor.GetText();
             std::ofstream out(selected_file);
             if (!out.is_open()) {
@@ -303,7 +331,13 @@ void mainGui() {
 
 int main() {
     fetchDataM();
-    runGui(mainGui);
+    runGui(mainGui); 
 }   
+
+
+
+
+
+
 
 

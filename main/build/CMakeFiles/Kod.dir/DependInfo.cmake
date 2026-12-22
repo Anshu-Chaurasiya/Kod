@@ -19,6 +19,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/anshu/Documents/CPP Projects/Kod/main/src/gui/gui.cpp" "CMakeFiles/Kod.dir/src/gui/gui.cpp.o" "gcc" "CMakeFiles/Kod.dir/src/gui/gui.cpp.o.d"
   "/home/anshu/Documents/CPP Projects/Kod/main/src/main.cpp" "CMakeFiles/Kod.dir/src/main.cpp.o" "gcc" "CMakeFiles/Kod.dir/src/main.cpp.o.d"
   "/home/anshu/Documents/CPP Projects/Kod/main/src/saves/saves.cpp" "CMakeFiles/Kod.dir/src/saves/saves.cpp.o" "gcc" "CMakeFiles/Kod.dir/src/saves/saves.cpp.o.d"
+  "/home/anshu/Documents/CPP Projects/Kod/main/src/suggestions/suggestions.cpp" "CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o" "gcc" "CMakeFiles/Kod.dir/src/suggestions/suggestions.cpp.o.d"
   "/home/anshu/Documents/CPP Projects/Kod/main/src/syntaxhighlighting/sh.cpp" "CMakeFiles/Kod.dir/src/syntaxhighlighting/sh.cpp.o" "gcc" "CMakeFiles/Kod.dir/src/syntaxhighlighting/sh.cpp.o.d"
   )
 
